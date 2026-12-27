@@ -1,0 +1,254 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+/* FIRST SCREEN */
+
+.welcome-screen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #061b16, #174b35);
+    text-align: center;
+    padding: 20px;
+}
+
+.welcome-card {
+    max-width: 600px;
+    padding: 55px 30px;
+    border: 2px solid #d4af37;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.07);
+    box-shadow: 0 0 35px rgba(212,175,55,0.3);
+}
+
+.stars {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.welcome-card h1 {
+    font-size: clamp(36px, 7vw, 55px);
+    color: #f5d77a;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px #d4af37;
+}
+
+.welcome-card p {
+    color: #fff4d6;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    background: #d4af37;
+    color: #173324;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.08);
+}
+
+
+/* CHRISTMAS SCENE */
+
+.christmas-scene {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #07162e,
+        #123b49,
+        #285b50
+    );
+}
+
+.christmas-scene.show {
+    display: block;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.moon {
+    position: absolute;
+    top: 35px;
+    right: 10%;
+    font-size: 65px;
+}
+
+.scene-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    overflow-y: auto;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.scene-title {
+    color: #ffe9a6;
+    font-size: clamp(25px, 5vw, 38px);
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 15px;
+}
+
+
+/* TREE AND HOUSE */
+
+.village {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 30px;
+    margin: 15px auto;
+}
+
+.tree {
+    font-size: clamp(100px, 18vw, 160px);
+    filter: drop-shadow(0 0 15px gold);
+    animation: glow 2s infinite alternate;
+}
+
+.house {
+    margin-bottom: 15px;
+}
+
+.house-icon {
+    font-size: clamp(75px, 13vw, 110px);
+    filter: drop-shadow(0 0 15px orange);
+}
+
+.house-caption {
+    color: #ffe9a6;
+    font-size: 14px;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px gold); }
+    to { filter: drop-shadow(0 0 25px gold); }
+}
+
+
+/* HIDDEN MESSAGE */
+
+.message-card {
+    max-width: 480px;
+    margin: 10px auto 30px;
+    padding: 25px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid #f5d77a;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 25px rgba(255,215,0,0.2);
+    color: white;
+    animation: messageAppear 2s ease;
+}
+
+.message-card h2 {
+    color: #ffe5a0;
+    margin-bottom: 18px;
+}
+
+.message-card p {
+    line-height: 1.8;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.message-card h3 {
+    color: #f5d77a;
+    margin-top: 18px;
+}
+
+.signature {
+    margin-top: 15px;
+    color: #ffe5a0;
+    font-style: italic;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* FALLING SNOW */
+
+.snow-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0.3;
+    }
+}
+
+
+/* MOBILE DESIGN */
+
+@media (max-width: 500px) {
+    .village {
+        gap: 5px;
+    }
+
+    .message-card {
+        padding: 18px;
+    }
+
+    .scene-content {
+        padding-top: 25px;
+    }
+}
